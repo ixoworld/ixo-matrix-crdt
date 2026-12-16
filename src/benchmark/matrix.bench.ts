@@ -2,7 +2,7 @@ import * as http from "http";
 import * as https from "https";
 import { MatrixClient } from "matrix-js-sdk";
 import * as Y from "yjs";
-import { event } from "vscode-lib";
+import * as event from "../util/event";
 import { createMatrixGuestClient } from "../test-utils/matrixGuestClient";
 import { MatrixProvider } from "../MatrixProvider";
 import { createRandomMatrixClientAndRoom } from "../test-utils/matrixTestUtil";

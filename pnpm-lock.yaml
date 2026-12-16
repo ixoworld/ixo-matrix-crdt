@@ -11,18 +11,12 @@ importers:
       another-json:
         specifier: ^0.2.0
         version: 0.2.0
-      lodash:
-        specifier: ^4.17.21
-        version: 4.17.21
       matrix-js-sdk:
         specifier: ^37.5.0
         version: 37.13.0
       simple-peer:
         specifier: ^9.11.1
         version: 9.11.1
-      vscode-lib:
-        specifier: ^0.1.2
-        version: 0.1.2
     devDependencies:
       '@matrix-org/olm':
         specifier: ^3.2.15
@@ -45,9 +39,6 @@ importers:
       '@types/autocannon':
         specifier: 7.12.7
         version: 7.12.7
-      '@types/lodash':
-        specifier: ^4.17.20
-        version: 4.17.20
       '@types/qs':
         specifier: ^6.14.0
         version: 6.14.0
@@ -684,9 +675,6 @@ packages:
 
   '@types/jsdom@21.1.7':
     resolution: {integrity: sha512-yOriVnggzrnQ3a9OKOCxaVuSug3w3/SbOj5i7VwXWZEyUNl3bLF9V3MfxGbZKuwqJOQyRfqXyROBB1CoZLFWzA==}
-
-  '@types/lodash@4.17.20':
-    resolution: {integrity: sha512-H3MHACvFUEiujabxhaI/ImO6gUrd8oOurg7LQtS7mbwIXA/cUqWrvBsaeJ23aZEPk1TAYkurjfMbSELfoCXlGA==}
 
   '@types/node@24.3.0':
     resolution: {integrity: sha512-aPTXCrfwnDLj4VvXrm+UUCQjNEvJgNA8s5F1cvwQU+3KNltTOkBm1j30uNLyqqPNe7gE3KFzImYoZEfLhp4Yow==}
@@ -2689,9 +2677,6 @@ packages:
       jsdom:
         optional: true
 
-  vscode-lib@0.1.2:
-    resolution: {integrity: sha512-X7YTInfdx0D7O5d5jxv5tirYNlZT3wwmB/auEWDq8nKrJCkZea48y1brADKWSfmmSCvmaZwG5RJ3VOQf/pPwMg==}
-
   w3c-xmlserializer@5.0.0:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
@@ -3375,8 +3360,6 @@ snapshots:
       '@types/node': 24.3.0
       '@types/tough-cookie': 4.0.5
       parse5: 7.3.0
-
-  '@types/lodash@4.17.20': {}
 
   '@types/node@24.3.0':
     dependencies:
@@ -5343,8 +5326,6 @@ snapshots:
       - terser
       - tsx
       - yaml
-
-  vscode-lib@0.1.2: {}
 
   w3c-xmlserializer@5.0.0:
     dependencies:

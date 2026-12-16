@@ -1,4 +1,6 @@
-// https://github.com/developit/microbundle/issues/708, otherwise vscode-lib fails
+// https://github.com/developit/microbundle/issues/708 (originally needed by the
+// vscode-lib dependency, which has since been replaced by src/util/event.ts and
+// src/util/lifecycle.ts)
 // regenerator-runtime is not a declared dependency of this package; it is only
 // present when a consumer/transitive dep happens to install it. Load it when it
 // exists instead of hard-failing the whole test run.

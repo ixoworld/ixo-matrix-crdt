@@ -1,12 +1,17 @@
-import { MatrixClient } from 'matrix-js-sdk';
-import * as sdk from 'matrix-js-sdk'; // ▶ added – tiny client for WebRTC signalling
-import { event, lifecycle } from 'vscode-lib';
+// createClient: tiny client for WebRTC signalling
+import { createClient, Filter, MatrixClient } from 'matrix-js-sdk';
 import * as awarenessProtocol from 'y-protocols/awareness';
 import * as Y from 'yjs';
+import * as event from './util/event';
+import * as lifecycle from './util/lifecycle';
 import { signObject, verifyObject } from './util/authUtil';
 import { MatrixMemberReader } from './memberReader/MatrixMemberReader';
 import { MatrixReader, MatrixReaderOptions } from './reader/MatrixReader';
-import { SignedWebrtcProvider } from './SignedWebrtcProvider';
+// Type-only: the WebRTC code (SignedWebrtcProvider / MatrixWebrtcProvider) is
+// loaded on demand in initializeWebrtc(), so it is not in the static import
+// graph of MatrixProvider. (simple-peer is only used by the separately
+// exported DocWebrtcProvider stack, never by MatrixProvider.)
+import type { SignedWebrtcProvider } from './SignedWebrtcProvider';
 import { BlockNoteAwareness } from './awareness/BlockNoteAwareness';
 
 import { ThrottledMatrixWriter, ThrottledMatrixWriterOptions } from './writer/ThrottledMatrixWriter';
@@ -342,8 +347,25 @@ export class MatrixProvider extends lifecycle.Disposable {
 		if (!this.reader) {
 			throw new Error('needs reader to initialize webrtc');
 		}
+		// Load the WebRTC code on demand (a separate chunk for code-splitting
+		// bundlers), in parallel with the member setup below. The no-op catch
+		// avoids an unhandled rejection if memberReader.initialize() throws first.
+		const webrtcModule = import('./SignedWebrtcProvider');
+		webrtcModule.catch(() => undefined);
 		const memberReader = this._register(new MatrixMemberReader(this.matrixClient, this.reader));
 		await memberReader.initialize();
+
+		let SignedWebrtcProvider: typeof import('./SignedWebrtcProvider').SignedWebrtcProvider;
+		try {
+			({ SignedWebrtcProvider } = await webrtcModule);
+		} catch (e) {
+			// Loading a chunk is a failure mode the statically imported code never
+			// had (offline, stale deployment). WebRTC only speeds up sync on top of
+			// Matrix, so keep the provider working over Matrix instead of failing
+			// initialize().
+			console.error('failed to load WebRTC support; continuing with Matrix-only sync', e);
+			return;
+		}
 
 		// ────────────────────────────────────────────────────────────────
 		// ▶ Option A: create a tiny, dedicated Matrix client **only** for
@@ -351,7 +373,7 @@ export class MatrixProvider extends lifecycle.Disposable {
 		//             /sync loop on the main client.
 		// ────────────────────────────────────────────────────────────────
 
-		const webrtcClient = sdk.createClient({
+		const webrtcClient = createClient({
 			baseUrl: (this.matrixClient as any).baseUrl || (this.matrixClient as any).clientOpts?.baseUrl,
 			accessToken: (this.matrixClient as any).getAccessToken ? (this.matrixClient as any).getAccessToken() : (this.matrixClient as any).credentials?.accessToken,
 			userId: this.matrixClient.getUserId() || undefined,
@@ -359,7 +381,7 @@ export class MatrixProvider extends lifecycle.Disposable {
 		});
 
 		// Ask the homeserver to send us only signalling events
-		let filterId: sdk.Filter | undefined;
+		let filterId: Filter | undefined;
 		try {
 			const filter = {
 				room: {

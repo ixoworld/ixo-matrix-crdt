@@ -1,5 +1,5 @@
 import { beforeAll, expect, it } from "vitest";
-import { event } from "vscode-lib";
+import * as event from "./util/event";
 import * as Y from "yjs";
 import { MatrixProvider } from "./MatrixProvider";
 import { createMatrixGuestClient } from "./test-utils/matrixGuestClient";

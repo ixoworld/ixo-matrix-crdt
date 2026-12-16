@@ -5,8 +5,9 @@ import {
   Method,
   RoomEvent,
 } from "matrix-js-sdk";
-import { event, lifecycle } from "vscode-lib";
 import { MatrixCRDTEventTranslator } from "../MatrixCRDTEventTranslator";
+import * as event from "../util/event";
+import * as lifecycle from "../util/lifecycle";
 import { attachResolvedUpdate } from "../snapshots/snapshotV2";
 import { createTimelineTypeFilter } from "../util/timelineFilter";
 

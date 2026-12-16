@@ -1,7 +1,7 @@
 import * as http from "http";
 import * as https from "https";
 import { createClient, MemoryStore } from "matrix-js-sdk";
-import { uuid } from "vscode-lib";
+import { randomUUID } from "crypto";
 import { createMatrixRoom } from "../matrixRoomManagement";
 import { matrixTestConfig } from "./matrixTestUtilServer";
 
@@ -16,7 +16,7 @@ https.globalAgent.maxSockets = 2000;
 const TEST_PASSWORD = "testpass";
 
 export async function createRandomMatrixClient() {
-  const testId = uuid.generateUuid();
+  const testId = randomUUID();
   const username = "testuser_" + testId;
 
   const client = await createMatrixUser(username, TEST_PASSWORD);

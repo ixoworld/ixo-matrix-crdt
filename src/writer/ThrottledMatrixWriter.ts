@@ -1,12 +1,10 @@
-// Default-import lodash, NOT `import * as _`. lodash is CommonJS; under native
-// Node ESM a namespace import exposes no statically-detectable named members,
-// so `_.throttle` resolves to `undefined` ("n.throttle is not a function") in
-// the published ESM build. The default import binds `module.exports`, which has
-// `.throttle`.
-import _ from "lodash";
 import { MatrixClient } from "matrix-js-sdk";
-import { event, lifecycle } from "vscode-lib";
 import * as Y from "yjs";
+import * as event from "../util/event";
+import * as lifecycle from "../util/lifecycle";
+// Local port of lodash 4.17.21 `throttle` (see ../util/throttle.ts); avoids
+// bundling all of lodash for one function.
+import { DebouncedFunc, throttle } from "../util/throttle";
 import { MatrixCRDTEventTranslator } from "../MatrixCRDTEventTranslator";
 
 const DEFAULT_OPTIONS = {
@@ -45,7 +43,7 @@ export class ThrottledMatrixWriter extends lifecycle.Disposable {
   private readonly onSentAllEvents: event.Event<void> =
     this._onSentAllEvents.event;
 
-  private readonly throttledFlushUpdatesToMatrix: _.DebouncedFunc<
+  private readonly throttledFlushUpdatesToMatrix: DebouncedFunc<
     () => Promise<void>
   >;
 
@@ -58,7 +56,7 @@ export class ThrottledMatrixWriter extends lifecycle.Disposable {
   ) {
     super();
     this.opts = { ...DEFAULT_OPTIONS, ...opts };
-    this.throttledFlushUpdatesToMatrix = _.throttle(
+    this.throttledFlushUpdatesToMatrix = throttle(
       this.flushUpdatesToMatrix,
       this.canWrite
         ? this.opts.flushInterval

@@ -300,6 +300,87 @@ ixo-matrix-crdt by default throttles sent events every 500ms (for example, to pr
 
 You can use the (experimental) WebRTC provider to connect to peers over WebRTC and send updates (regular and Awareness updates) instantly.
 
+**Loaded on demand.** `MatrixProvider` no longer imports the WebRTC code (`SignedWebrtcProvider`, `MatrixWebrtcProvider` and, through them, `simple-peer`) when it loads. It loads that code with `import()` the first time WebRTC is enabled, and bundlers put it in a separate chunk. If the chunk cannot be loaded (offline, or a stale deployment), the provider logs the error and continues with Matrix-only sync, which is what it does without WebRTC. The WebRTC classes are still exported from the package root for direct use. Because the package declares `"sideEffects": false`, a bundler leaves them out of apps that do not import them.
+
+## Smaller dependencies
+
+The package no longer depends on `lodash` or `vscode-lib`. It used only `throttle` from lodash and the `event` / `lifecycle` helpers from vscode-lib, but those pulled in about 160 KB of unrelated code. They are replaced by small local modules with the same behaviour, each with its own tests:
+
+| Local module | Replaces | Origin and licence |
+|---|---|---|
+| `src/util/throttle.ts` (`throttle`, `debounce`) | `lodash` `throttle` | ported line for line from lodash 4.17.21, MIT, Copyright OpenJS Foundation and other contributors |
+| `src/util/event.ts` (`Event`, `Emitter`) | `vscode-lib` `event` | reduced from VS Code `src/vs/base/common/event.ts` (as redistributed by vscode-lib 0.1.2), MIT, Copyright (c) Microsoft Corporation |
+| `src/util/lifecycle.ts` (`IDisposable`, `DisposableStore`, `Disposable`, `toDisposable`) | `vscode-lib` `lifecycle` | reduced from VS Code `src/vs/base/common/lifecycle.ts` (same source), MIT, Copyright (c) Microsoft Corporation |
+
+### Third-party licences
+
+This package is MPL-2.0. The three files above contain code derived from MIT-licensed projects. As the MIT licence requires, their copyright and permission notices follow. This README is included in every npm release, while the built `dist/` files do not keep source comments.
+
+**lodash** (https://github.com/lodash/lodash, licence of lodash 4.17.21)
+
+```
+Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
+
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
+
+The following license applies to all parts of this software except as
+documented below:
+
+====
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+**Visual Studio Code** (https://github.com/microsoft/vscode, via vscode-lib https://github.com/YousefED/vscode-lib, MIT)
+
+```
+MIT License
+
+Copyright (c) 2015 - present Microsoft Corporation
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Development
 
 ### Installation

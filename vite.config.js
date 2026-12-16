@@ -12,7 +12,7 @@ export default defineConfig({
 		rollupOptions: {
 			// make sure to externalize deps that shouldn't be bundled
 			// into your library
-			external: ['yjs', 'vscode-lib', 'lib0', 'matrix-js-sdk', 'y-protocols', 'lodash', 'simple-peer', 'another-json'],
+			external: ['yjs', 'lib0', 'matrix-js-sdk', 'y-protocols', 'simple-peer', 'another-json'],
 			output: {
 				preserveModules: true,
 				exports: 'named',

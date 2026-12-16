@@ -1,5 +1,5 @@
 import { MatrixClient } from "matrix-js-sdk";
-import { lifecycle } from "vscode-lib";
+import * as lifecycle from "../util/lifecycle";
 import { MatrixReader } from "../reader/MatrixReader";
 
 type Member = {

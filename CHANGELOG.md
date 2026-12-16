@@ -1,3 +1,10 @@
+## [1.3.4](https://github.com/ixoworld/ixo-matrix-crdt/compare/v1.3.3...v1.3.4) (2026-12-16)
+
+
+### Performance Improvements
+
+* drop lodash and vscode-lib, load WebRTC code on demand ([ec2b761](https://github.com/ixoworld/ixo-matrix-crdt/commit/ec2b7611f6676f1979034999d1a599b10a4d9e9c))
+
 ## [1.3.3](https://github.com/ixoworld/ixo-matrix-crdt/compare/v1.3.2...v1.3.3) (2026-09-21)
 
 
